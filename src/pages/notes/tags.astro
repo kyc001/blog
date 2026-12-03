@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { url } from "@utils/url-utils";
 import { Icon } from "astro-icon/components";
 import MainGridLayout from "../../layouts/MainGridLayout.astro";
 
@@ -40,7 +41,7 @@ const totalNotes = allNotes.length;
   <div class="min-h-screen">
     <!-- 返回按钮 -->
     <a 
-      href="/notes/"
+      href={url("/notes/")}
       class="inline-flex items-center gap-2 mb-6 text-neutral-600 dark:text-neutral-400 hover:text-[oklch(0.7_0.14_var(--hue))] transition-colors onload-animation"
     >
       <Icon name="material-symbols:arrow-back" class="text-xl" />
@@ -113,7 +114,7 @@ const totalNotes = allNotes.length;
               
               return (
                 <a
-                  href={`/notes/${category.toLowerCase()}/${slug}/`}
+                  href={url(`/notes/${category.toLowerCase()}/${slug}/`)}
                   class="group flex items-center gap-3 p-4 rounded-lg hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors"
                 >
                   <div class="flex-shrink-0 w-2 h-2 rounded-full bg-[oklch(0.7_0.14_var(--hue))] group-hover:scale-150 transition-transform"></div>

@@ -2,7 +2,7 @@
 
 This is the Blog for [kyc001](https://github.com/kyc001).
 
-::github{repo="kyc001/kyc001.github.io"}
+::github{repo="kyc001/blog"}
 
 > ### Sources of images used in this site
 >

@@ -1,5 +1,6 @@
 import rss from "@astrojs/rss";
 import { getSortedPosts } from "@utils/content-utils";
+import { url } from "@utils/url-utils";
 import type { APIContext } from "astro";
 import MarkdownIt from "markdown-it";
 import sanitizeHtml from "sanitize-html";
@@ -21,7 +22,7 @@ export async function GET(context: APIContext) {
 	return rss({
 		title: siteConfig.title,
 		description: siteConfig.subtitle || "No description",
-		site: context.site ?? "https://fuwari.vercel.app",
+		site: new URL(url("/"), context.site ?? "https://kyc001.github.io/").href,
 		items: blog.map((post) => {
 			const isProtected =
 				typeof post.data.password === "string" && post.data.password.length > 0;
@@ -34,7 +35,7 @@ export async function GET(context: APIContext) {
 				description:
 					post.data.description ||
 					(isProtected ? "This post is password protected." : ""),
-				link: `/posts/${post.slug}/`,
+				link: url(`/posts/${post.slug}/`),
 				content: isProtected
 					? "<p>This post is password protected.</p>"
 					: sanitizeHtml(parser.render(cleanedContent), {

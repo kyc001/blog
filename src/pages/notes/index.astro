@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { url } from "@utils/url-utils";
 import { Icon } from "astro-icon/components";
 import NoteCard from "../../components/NoteCard.astro";
 import MainGridLayout from "../../layouts/MainGridLayout.astro";
@@ -84,7 +85,7 @@ courses.sort((a, b) => a.name.localeCompare(b.name));
           <span>{allNotes.length} 篇笔记</span>
         </div>
         <a 
-          href="/notes/tags/"
+          href={url("/notes/tags/")}
           class="flex items-center gap-2 text-[oklch(0.7_0.14_var(--hue))] hover:underline"
         >
           <Icon name="material-symbols:label-outline" class="text-lg" />

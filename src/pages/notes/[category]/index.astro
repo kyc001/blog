@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { url } from "@utils/url-utils";
 import type { GetStaticPaths } from "astro";
 import { Icon } from "astro-icon/components";
 import NoteListItem from "../../../components/NoteListItem.astro";
@@ -70,7 +71,7 @@ const totalTags = [...new Set(notes.flatMap((n) => n.data.tags || []))];
   <div class="min-h-screen">
     <!-- 返回按钮 -->
     <a 
-      href="/notes/"
+      href={url("/notes/")}
       class="inline-flex items-center gap-2 mb-6 text-neutral-600 dark:text-neutral-400 hover:text-[oklch(0.7_0.14_var(--hue))] transition-colors onload-animation"
     >
       <Icon name="material-symbols:arrow-back" class="text-xl" />
@@ -128,7 +129,7 @@ const totalTags = [...new Set(notes.flatMap((n) => n.data.tags || []))];
             description={note.data.description}
             tags={note.data.tags}
             order={note.data.order}
-            href={`/notes/${note.data.category}/${cleanSlug}/`}
+            href={url(`/notes/${note.data.category}/${cleanSlug}/`)}
             index={index + 2}
             class="note-list-item"
           />

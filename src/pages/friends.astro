@@ -1,5 +1,6 @@
 ---
 import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { url } from "@utils/url-utils";
 import { Icon } from "astro-icon/components";
 
 const friends = [
@@ -26,9 +27,9 @@ const friends = [
 const mySite = {
 	name: "kyc001's Blog",
 	description: "苔花如米小，也学牡丹开。",
-	url: "https://kyc001.github.io/",
-	avatar: "/avatar.jpg",
-	avatarUrl: "https://kyc001.github.io/avatar.jpg",
+	url: "https://kyc001.github.io/blog/",
+	avatar: url("/avatar.jpg"),
+	avatarUrl: "https://kyc001.github.io/blog/avatar.jpg",
 };
 
 const mySiteInfo = [

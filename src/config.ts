@@ -32,7 +32,7 @@ export const siteConfig: SiteConfig = {
 	favicon: [
 		// Leave this array empty to use the default favicon
 		{
-			src: "assets/images/web.jpg", // Path of the favicon, relative to the /public directory
+			src: "/favicon/web.jpg", // Path of the favicon, relative to the /public directory
 			theme: "light", // (Optional) Either 'light' or 'dark', set only if you have different favicons for light and dark mode
 			sizes: "32x32", // (Optional) Size of the favicon, set only if you have favicons of different sizes
 		},
@@ -55,6 +55,11 @@ export const navBarConfig: NavBarConfig = {
 			external: false,
 		},
 		{
+			name: "主页",
+			url: "https://kyc001.github.io/",
+			external: true,
+		},
+		{
 			name: "GitHub",
 			url: "https://github.com/kyc001", // Internal links should not include the base path, as it is automatically added
 			external: true, // Show an external link icon and will open in a new tab
@@ -67,22 +72,10 @@ export const profileConfig: ProfileConfig = {
 	name: "kyc001",
 	bio: "苔花如米小,也学牡丹开.",
 	links: [
-		// {
-		// 	//name: "Twitter",
-		// 	//icon: "fa6-brands:twitter", // Visit https://icones.js.org/ for icon codes
-		// 	// You will need to install the corresponding icon set if it's not already included
-		// 	// `pnpm add @iconify-json/<icon-set-name>`
-		// 	//url: "https://twitter.com",
-		// },
-		// {
-		// 	//name: "Steam",
-		// 	//icon: "fa6-brands:steam",
-		// 	//url: "https://store.steampowered.com",
-		// },
 		{
 			name: "GitHub",
 			icon: "fa6-brands:github",
-			url: "https://github.com/kyc001/kyc001.github.io",
+			url: "https://github.com/kyc001",
 		},
 	],
 };
